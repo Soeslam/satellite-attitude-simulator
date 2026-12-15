@@ -103,24 +103,24 @@ error.
 ## Things to try
 
 - Set `Kp` to 0.02: the controller is too weak and the satellite barely moves
- before the torque limit and the drift dominate.
+  before the torque limit and the drift dominate.
 - Set `Kp` to 2.0 and leave `Kd` alone: the response becomes oscillatory,
- because the damping ratio falls as the stiffness rises.
+  because the damping ratio falls as the stiffness rises.
 - Raise `gyro_bias` in step 3 and watch the steady-state pointing error grow in
- proportion.
+  proportion.
 - Add a simple complementary filter that fuses the gyro with an absolute
- attitude reference, and show the pointing error coming back to zero. That is
- the natural next step and the reason this project exists.
+  attitude reference, and show the pointing error coming back to zero. That is
+  the natural next step and the reason this project exists.
 
 ## Limitations
 
 - Attitude is integrated as small Euler angles, not as a quaternion.
 - The inertia tensor is diagonal and constant; no fuel slosh, no flexible
- appendages.
+  appendages.
 - The actuator is modelled as a pure torque limit, with no wheel speed limit,
- no friction and no momentum dumping.
+  no friction and no momentum dumping.
 - The gyro model is a constant bias plus white noise; real units add scale
- factor error, misalignment and temperature drift.
+  factor error, misalignment and temperature drift.
 
 ## Context
 
